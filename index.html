@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Op. Castelão">
+<title>Operação Castelão 🚦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090f;
+    --surface: #0e1420;
+    --surface2: #141c2e;
+    --border: #1e2a45;
+    --accent: #f5a623;
+    --accent2: #e8322a;
+    --green: #27c97a;
+    --blue: #3a9bdc;
+    --text: #e8eaf2;
+    --text2: #7a8aaa;
+    --text3: #4a5a7a;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0a0f1e 0%, #111827 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-icon { font-size: 28px; line-height: 1; }
+  .header-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .header-sub {
+    font-size: 11px;
+    color: var(--text2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: var(--accent2);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 90px;
+    padding: 13px 8px;
+    background: none;
+    border: none;
+    color: var(--text2);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(245,166,35,0.05);
+  }
+
+  /* PAGES */
+  .page { display: none; padding: 20px 16px 100px; }
+  .page.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* FORM ELEMENTS */
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    padding: 11px 13px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a8aaa' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .form-group { margin-bottom: 14px; }
+
+  /* TOGGLE TIME SECTIONS */
+  .time-section {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .time-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .time-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .time-dot.green { background: var(--green); }
+  .time-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+  .time-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .time-input-wrap input {
+    max-width: 120px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 9px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 13px 20px;
+    transition: all 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    width: 100%;
+    font-size: 16px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(245,166,35,0.3);
+  }
+  .btn-primary:hover { background: #f7b73c; }
+  .btn-danger {
+    background: rgba(232,50,42,0.12);
+    color: var(--accent2);
+    border: 1px solid rgba(232,50,42,0.3);
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-green {
+    background: var(--green);
+    color: #0a0a0a;
+    width: 100%;
+    font-size: 16px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(39,201,122,0.25);
+  }
+  .btn-copy {
+    background: var(--blue);
+    color: #fff;
+    width: 100%;
+    font-size: 16px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(58,155,220,0.3);
+  }
+
+  /* INTERSECTION LIST */
+  .inter-list { display: flex; flex-direction: column; gap: 8px; }
+  .inter-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .inter-item.grupo-a { border-left: 3px solid var(--accent); }
+  .inter-item.grupo-b { border-left: 3px solid var(--green); }
+  .inter-code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--accent);
+    min-width: 45px;
+  }
+  .inter-item.grupo-b .inter-code { color: var(--green); }
+  .inter-desc {
+    flex: 1;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .inter-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .inter-toggle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .inter-toggle.edit {
+    background: rgba(58,155,220,0.15);
+    color: var(--blue);
+  }
+  .inter-toggle.del {
+    background: rgba(232,50,42,0.12);
+    color: var(--accent2);
+  }
+  .inter-item.disabled { opacity: 0.4; }
+  .inter-checkbox {
+    width: 20px; height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    align-items: flex-end;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    padding: 24px 20px 36px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+  .modal-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  /* PREVIEW */
+  .preview-box {
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #e0e0e0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-bottom: 16px;
+  }
+
+  /* SECTION GROUP LABEL */
+  .group-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 8px;
+  }
+  .group-label-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text2);
+  }
+  .group-label-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--green);
+    color: #0a0a0a;
+    font-weight: 700;
+    padding: 11px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 300;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* FLOATING ACTION */
+  .fab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0; right: 0;
+    background: linear-gradient(to top, var(--bg) 70%, transparent);
+    padding: 12px 16px 20px;
+    z-index: 50;
+  }
+
+  /* INFO CHIP */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .chip-orange { background: rgba(245,166,35,0.15); color: var(--accent); }
+  .chip-green { background: rgba(39,201,122,0.15); color: var(--green); }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+  }
+
+  /* SCROLL hint */
+  .install-hint {
+    background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(58,155,220,0.05));
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .install-hint strong { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🚦</div>
+  <div>
+    <div class="header-title">Operação Castelão</div>
+    <div class="header-sub">AMC · Semáforos</div>
+  </div>
+  <div class="header-badge">AMC</div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showPage('gerar')">⚡ Gerar</button>
+  <button class="tab-btn" onclick="showPage('cruzamentos')">🔧 Cruzamentos</button>
+  <button class="tab-btn" onclick="showPage('ajuda')">ℹ️ Ajuda</button>
+</div>
+
+<!-- PAGE: GERAR -->
+<div class="page active" id="page-gerar">
+  <div class="card">
+    <div class="card-title">Informações do Jogo</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Time Mandante</label>
+        <input type="text" id="time1" placeholder="FORTALEZA" style="text-transform:uppercase">
+      </div>
+      <div class="form-group">
+        <label>Time Visitante</label>
+        <input type="text" id="time2" placeholder="CEARÁ" style="text-transform:uppercase">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Data do Jogo</label>
+        <input type="date" id="dataJogo">
+      </div>
+      <div class="form-group">
+        <label>Hora do Jogo</label>
+        <input type="time" id="horaJogo">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Turno / Período</label>
+      <select id="turno">
+        <option value="TARDE">Tarde</option>
+        <option value="NOITE">Noite</option>
+        <option value="TARDE/NOITE">Tarde/Noite</option>
+        <option value="MANHÃ">Manhã</option>
+        <option value="DIA">Dia</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Horários dos Semáforos</div>
+
+    <div class="time-section">
+      <div class="time-section-header">
+        <div class="time-dot"></div>
+        <div class="time-label">Grupo A — Alberto Craveiro + Raul Barbosa</div>
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Piscante a partir de</label>
+          <input type="time" id="grupoA_inicio">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Normalizar às</label>
+          <input type="time" id="grupoA_fim">
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text2);">
+        💡 Regra: 2–3h antes do jogo · normaliza 1–1,5h após
+      </div>
+    </div>
+
+    <div class="time-section">
+      <div class="time-section-header">
+        <div class="time-dot green"></div>
+        <div class="time-label">Grupo B — Av. Dep. Paulino Rocha e adjacentes</div>
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Piscante a partir de</label>
+          <input type="time" id="grupoB_inicio">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Normalizar às</label>
+          <input type="time" id="grupoB_fim">
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text2);">
+        💡 Regra: intervalo/pós-jogo · 1–1,5h após encerramento
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <button class="btn btn-ghost" style="flex:1;font-size:13px" onclick="calcularHorarios()">
+        🧮 Calcular Automático
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Público Estimado</div>
+    <select id="publico" onchange="atualizarDica()">
+      <option value="normal">Normal (até 30 mil)</option>
+      <option value="grande">Grande (30–50 mil)</option>
+      <option value="forte">Apelo forte (40–60 mil)</option>
+    </select>
+    <div id="dica-publico" style="margin-top:10px;font-size:12px;color:var(--text2);padding:10px;background:var(--surface2);border-radius:8px;line-height:1.5;"></div>
+  </div>
+
+  <div class="fab-bar">
+    <button class="btn btn-primary" onclick="gerarMensagem()">
+      ⚡ Gerar Mensagem
+    </button>
+  </div>
+</div>
+
+<!-- PAGE: CRUZAMENTOS -->
+<div class="page" id="page-cruzamentos">
+  <div class="card">
+    <div class="card-title">Cruzamentos — Grupo A</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">Alberto Craveiro · Raul Barbosa — Piscante antes do jogo</div>
+    <div class="inter-list" id="lista-grupoA"></div>
+    <div style="margin-top:12px;">
+      <button class="btn btn-ghost" style="width:100%;font-size:13px" onclick="abrirModalAdd('A')">
+        + Adicionar Cruzamento ao Grupo A
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Cruzamentos — Grupo B</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">Paulino Rocha · JK · Silas Munguba — Piscante no intervalo/saída</div>
+    <div class="inter-list" id="lista-grupoB"></div>
+    <div style="margin-top:12px;">
+      <button class="btn btn-ghost" style="width:100%;font-size:13px" onclick="abrirModalAdd('B')">
+        + Adicionar Cruzamento ao Grupo B
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost" style="flex:1;font-size:12px" onclick="resetarCruzamentos()">↺ Restaurar Padrão</button>
+      <button class="btn btn-ghost" style="flex:1;font-size:12px" onclick="habilitarTodos()">☑ Habilitar Todos</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: AJUDA -->
+<div class="page" id="page-ajuda">
+  <div class="install-hint">
+    <strong>📱 Instalar como app no celular:</strong><br>
+    Abra este link no navegador, toque nos três pontinhos <strong>⋮</strong> e selecione <strong>"Adicionar à tela inicial"</strong>. O app funcionará offline!
+  </div>
+
+  <div class="card">
+    <div class="card-title">Regras Operacionais</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8;">
+      <strong style="color:var(--accent)">Grupo A — Alberto Craveiro + Raul Barbosa:</strong><br>
+      • Piscante 2–3h antes do jogo (abertura dos portões)<br>
+      • Normaliza 1–1,5h após o encerramento<br>
+      • Sempre ativado independente do público<br><br>
+      <strong style="color:var(--green)">Grupo B — Paulino Rocha e adjacentes:</strong><br>
+      • Pode ser ativado no intervalo do jogo<br>
+      • Normaliza 1h após (público normal) ou 1,5h após (público 40–60 mil)<br>
+      • Ativado apenas se houver forte apelo de público
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Sobre o App</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8;">
+      App desenvolvido para a <strong style="color:var(--text)">AMC Fortaleza</strong> — Operação Castelão.<br><br>
+      • Os cruzamentos e configurações são salvos automaticamente<br>
+      • Cruzamentos podem ser ativados/desativados por operação<br>
+      • A mensagem gerada está pronta para envio no WhatsApp
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PREVIEW / ENVIO -->
+<div class="modal-overlay" id="modal-preview">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✅ Mensagem Gerada</div>
+    <div class="preview-box" id="preview-text"></div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-copy" onclick="copiarMensagem()">📋 Copiar Mensagem</button>
+      <button class="btn btn-green" onclick="compartilharMensagem()">📤 Compartilhar / WhatsApp</button>
+      <button class="btn btn-ghost" onclick="fecharModal('modal-preview')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD/EDIT CRUZAMENTO -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-add-title">Novo Cruzamento</div>
+    <div class="form-group">
+      <label>Código</label>
+      <input type="number" id="edit-codigo" placeholder="Ex: 466">
+    </div>
+    <div class="form-group">
+      <label>Descrição (Av. X & Rua Y)</label>
+      <textarea id="edit-desc" rows="3" placeholder="AV. ALBERTO CRAVEIRO & R. PEDRO DANTAS"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Grupo</label>
+      <select id="edit-grupo">
+        <option value="A">Grupo A — Alberto Craveiro / Raul Barbosa</option>
+        <option value="B">Grupo B — Paulino Rocha / adjacentes</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <button class="btn btn-ghost" style="flex:1" onclick="fecharModal('modal-add')">Cancelar</button>
+      <button class="btn btn-primary" style="flex:1" onclick="salvarCruzamento()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DADOS PADRÃO =====================
+const CRUZAMENTOS_PADRAO = {
+  A: [
+    { id: 1, codigo: 466, desc: "AV. RAUL BARBOSA & R. MAJ. JOSÉ ARAÚJO AGUIAR", ativo: true },
+    { id: 2, codigo: 1211, desc: "AV. ALBERTO CRAVEIRO & PGV IGREJA DE SÃO FRANCISCO DE ASSIS", ativo: true },
+    { id: 3, codigo: 365, desc: "AV. ALBERTO CRAVEIRO & R. PEDRO DANTAS", ativo: true },
+    { id: 4, codigo: 501, desc: "AV. ALBERTO CRAVEIRO & ENTRE R. QUATRO IRMÃOS E R. CONDE JANUÁRIO", ativo: true },
+    { id: 5, codigo: 1069, desc: "AV. ALBERTO CRAVEIRO & R. PAULA FRASSINET", ativo: true },
+    { id: 6, codigo: 1212, desc: "AV. ALBERTO CRAVEIRO & PRÓX. GENERAL ROMEL", ativo: true },
+    { id: 7, codigo: 1068, desc: "AV. ALBERTO CRAVEIRO & R. ADEMAR PAULA", ativo: true },
+    { id: 8, codigo: 960, desc: "AV. ALBERTO CRAVEIRO & PRÓX. R. 30 DE ABRIL", ativo: true },
+  ],
+  B: [
+    { id: 9, codigo: 692, desc: "R. PARNAMIRIM & AV. DEP. PAULINO ROCHA", ativo: true },
+    { id: 10, codigo: 803, desc: "R. CRISANTO ARRUDA & AV. DEP. PAULINO ROCHA", ativo: true },
+    { id: 11, codigo: 1022, desc: "AV. DEP. PAULINO ROCHA & R. CEL. ZACARIAS JOSÉ DE FRANÇA", ativo: true },
+    { id: 12, codigo: 831, desc: "AV. DEP. PAULINO ROCHA & PGV SEINF", ativo: true },
+    { id: 13, codigo: 1005, desc: "AV. DEP. PAULINO ROCHA & R. GUILHERME TELEFONE", ativo: true },
+    { id: 14, codigo: 832, desc: "R. JORN. ANTÔNIO PONTES TAVARES & AV. DEP. PAULINO ROCHA", ativo: true },
+    { id: 15, codigo: 1236, desc: "R. BRISA LESTE & AV. DEP. PAULINO ROCHA", ativo: true },
+    { id: 16, codigo: 929, desc: "AV. JUSCELINO KUBITSCHEK & PRÓX. R. BENVINDA", ativo: true },
+    { id: 17, codigo: 1188, desc: "AV. JUSCELINO KUBITSCHEK & R. SÃO TOMAZ DE AQUINO", ativo: true },
+    { id: 18, codigo: 1089, desc: "R. CORUMBÁ & AV. SILAS MUNGUBA", ativo: true },
+  ]
+};
+
+let cruzamentos = { A: [], B: [] };
+let editandoId = null;
+let editandoGrupo = null;
+let idCounter = 100;
+
+// ===================== INIT =====================
+function init() {
+  // Carregar dados salvos
+  try {
+    const saved = localStorage.getItem('castelao_cruzamentos');
+    if (saved) {
+      cruzamentos = JSON.parse(saved);
+    } else {
+      cruzamentos = JSON.parse(JSON.stringify(CRUZAMENTOS_PADRAO));
+    }
+  } catch(e) {
+    cruzamentos = JSON.parse(JSON.stringify(CRUZAMENTOS_PADRAO));
+  }
+
+  // Data padrão = hoje
+  const hoje = new Date();
+  document.getElementById('dataJogo').value = hoje.toISOString().split('T')[0];
+
+  atualizarDica();
+  renderizarListas();
+}
+
+// ===================== SALVAR =====================
+function salvarDados() {
+  localStorage.setItem('castelao_cruzamentos', JSON.stringify(cruzamentos));
+}
+
+// ===================== TABS =====================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'cruzamentos') renderizarListas();
+}
+
+// ===================== CALCULAR HORÁRIOS =====================
+function calcularHorarios() {
+  const horaJogo = document.getElementById('horaJogo').value;
+  if (!horaJogo) { showToast('⏰ Informe o horário do jogo primeiro'); return; }
+
+  const [h, m] = horaJogo.split(':').map(Number);
+  const total = h * 60 + m;
+
+  // Grupo A: 3h antes, 1.5h depois (90min jogo + 30min)
+  const iniA = total - 180;
+  const fimA = total + 120; // ~2h depois
+
+  // Grupo B: intervalo = 45min depois, fim 1h30 depois
+  const iniB = total + 45;
+  const fimB = total + 115;
+
+  document.getElementById('grupoA_inicio').value = minToTime(iniA);
+  document.getElementById('grupoA_fim').value = minToTime(fimA);
+  document.getElementById('grupoB_inicio').value = minToTime(iniB);
+  document.getElementById('grupoB_fim').value = minToTime(fimB);
+
+  showToast('✅ Horários calculados automaticamente!');
+}
+
+function minToTime(min) {
+  const h = Math.floor(((min % 1440) + 1440) % 1440 / 60);
+  const m = ((min % 60) + 60) % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+
+// ===================== DICA PÚBLICO =====================
+function atualizarDica() {
+  const publico = document.getElementById('publico').value;
+  const dica = document.getElementById('dica-publico');
+  const dicas = {
+    normal: '✅ Padrão — Grupo B normaliza 1h após o jogo.',
+    grande: '⚠️ Público expressivo — considere ativar Grupo B antes do fim do jogo e normalizar 1,5h após.',
+    forte: '🔴 Apelo forte — ative Grupo B desde o intervalo e normalize 1,5h após. Reforce equipes.'
+  };
+  dica.textContent = dicas[publico];
+}
+
+// ===================== FORMATAR DATA =====================
+function formatarData(dateStr) {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+// ===================== EMOJI TIMES =====================
+function emojiTime(nome) {
+  const emojis = {
+    'FORTALEZA': '🇨🇵', 'CEARÁ': '⬛', 'FLAMENGO': '🔴', 'PALMEIRAS': '🟢',
+    'CORINTHIANS': '⬛', 'SÃO PAULO': '🔴', 'SANTOS': '⚪', 'BOTAFOGO': '⬛',
+    'GRÊMIO': '🔵', 'INTERNACIONAL': '🔴', 'BAHIA': '🔵', 'SPORT': '🔴',
+    'CUIABÁ': '🇬🇫', 'ATLÉTICO': '⚫', 'CRUZEIRO': '🔵', 'VASCO': '⬛',
+  };
+  const upper = nome.toUpperCase();
+  for (const k of Object.keys(emojis)) {
+    if (upper.includes(k)) return emojis[k];
+  }
+  return '⚽';
+}
+
+// ===================== GERAR MENSAGEM =====================
+function gerarMensagem() {
+  const t1 = document.getElementById('time1').value.trim().toUpperCase() || 'TIME A';
+  const t2 = document.getElementById('time2').value.trim().toUpperCase() || 'TIME B';
+  const data = document.getElementById('dataJogo').value;
+  const horaJogo = document.getElementById('horaJogo').value;
+  const turno = document.getElementById('turno').value;
+  const iniA = document.getElementById('grupoA_inicio').value;
+  const fimA = document.getElementById('grupoA_fim').value;
+  const iniB = document.getElementById('grupoB_inicio').value;
+  const fimB = document.getElementById('grupoB_fim').value;
+
+  if (!iniA || !fimA) { showToast('⚠️ Informe os horários do Grupo A'); return; }
+
+  const e1 = emojiTime(t1), e2 = emojiTime(t2);
+  const dataFmt = data ? formatarData(data) : '__/__/__';
+  const horaFmt = horaJogo ? horaJogo + 'h' : '';
+
+  const ativos_A = cruzamentos.A.filter(c => c.ativo);
+  const ativos_B = cruzamentos.B.filter(c => c.ativo);
+
+  let linhaA_desc = '';
+  if (ativos_A.length > 0) {
+    // Detectar ruas principais
+    linhaA_desc = `todos os semáforos da Av Alberto Craveiro entre Av Pedro Dantas e Rua Ademar Paula e o semáforo da Av Raul Barbosa x Rua Maj Araujo Aguiar`;
+  }
+
+  let msg = `DESLIGAMENTO DOS SEMÁFOROS DE PEDESTRE NA OPERAÇÃO DE ENTRADA/SAÍDA DA ARENA CASTELÃO🚥🚦🚦🚦🚥:\n`;
+  msg += `  #${t1}${e1}  X ${t2} ${e2}#\n`;
+  msg += `       ${dataFmt}${horaFmt ? ' · ' + horaFmt : ''} ${turno}\n`;
+
+  if (linhaA_desc && ativos_A.length > 0) {
+    msg += `\nSolicito que ${linhaA_desc}, deverão ficar piscante a partir das ${iniA.replace(':','h')}`;
+    if (fimA) msg += ` e normalizar as ${fimA.replace(':','h')}`;
+    msg += `\n`;
+  }
+
+  if (ativos_A.length > 0) {
+    msg += `\nSEMAFOROS QUE DEVERÃO FICAR PISCANTE A PARTIR DAS ${iniA.replace(':',':')} H:\n`;
+    for (const c of ativos_A) {
+      msg += `${c.codigo}\t${c.desc}\n\t\n`;
+    }
+    msg += `.🚧🚧🚧🚧🚧🚧🚧\n 🚧🚧🚧🚧🚧🚧🚧\n`;
+  }
+
+  if (ativos_B.length > 0 && iniB) {
+    msg += `\nSEMÁFOROS QUE DEVERÃO FICAR PISCANTE A PARTIR DA${iniB.startsWith('1') ? 'S' : ''} ${iniB.replace(':',':')} H\n`;
+    for (const c of ativos_B) {
+      msg += `${c.codigo}\t${c.desc}\n\t\n`;
+    }
+    if (fimB) msg += `\nNormalização: ${fimB.replace(':','h')}\n`;
+  }
+
+  msg += `\n                AGRADEÇO.\n🚔🚔🚔🚦🚦🚦🚦`;
+
+  document.getElementById('preview-text').textContent = msg;
+  document.getElementById('modal-preview').classList.add('open');
+}
+
+// ===================== COPIAR =====================
+function copiarMensagem() {
+  const txt = document.getElementById('preview-text').textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('📋 Copiado!');
+  }
+}
+
+// ===================== COMPARTILHAR =====================
+function compartilharMensagem() {
+  const txt = document.getElementById('preview-text').textContent;
+  if (navigator.share) {
+    navigator.share({ text: txt }).catch(() => {});
+  } else {
+    const encoded = encodeURIComponent(txt);
+    window.open('https://wa.me/?text=' + encoded, '_blank');
+  }
+}
+
+// ===================== RENDERIZAR LISTAS =====================
+function renderizarListas() {
+  ['A', 'B'].forEach(g => {
+    const lista = document.getElementById('lista-grupo' + g);
+    lista.innerHTML = '';
+    cruzamentos[g].forEach(c => {
+      const div = document.createElement('div');
+      div.className = `inter-item grupo-${g.toLowerCase()}${c.ativo ? '' : ' disabled'}`;
+      div.innerHTML = `
+        <input type="checkbox" class="inter-checkbox" ${c.ativo ? 'checked' : ''} onchange="toggleAtivo('${g}',${c.id})">
+        <div class="inter-code">${c.codigo}</div>
+        <div class="inter-desc">${c.desc}</div>
+        <div class="inter-actions">
+          <button class="inter-toggle edit" onclick="abrirModalEdit('${g}',${c.id})">✏️</button>
+          <button class="inter-toggle del" onclick="excluirCruzamento('${g}',${c.id})">🗑</button>
+        </div>`;
+      lista.appendChild(div);
+    });
+  });
+}
+
+function toggleAtivo(grupo, id) {
+  const c = cruzamentos[grupo].find(x => x.id === id);
+  if (c) { c.ativo = !c.ativo; salvarDados(); renderizarListas(); }
+}
+
+// ===================== MODAL ADD/EDIT =====================
+function abrirModalAdd(grupo) {
+  editandoId = null;
+  editandoGrupo = grupo;
+  document.getElementById('modal-add-title').textContent = 'Novo Cruzamento — Grupo ' + grupo;
+  document.getElementById('edit-codigo').value = '';
+  document.getElementById('edit-desc').value = '';
+  document.getElementById('edit-grupo').value = grupo;
+  document.getElementById('modal-add').classList.add('open');
+}
+
+function abrirModalEdit(grupo, id) {
+  const c = cruzamentos[grupo].find(x => x.id === id);
+  if (!c) return;
+  editandoId = id;
+  editandoGrupo = grupo;
+  document.getElementById('modal-add-title').textContent = 'Editar Cruzamento';
+  document.getElementById('edit-codigo').value = c.codigo;
+  document.getElementById('edit-desc').value = c.desc;
+  document.getElementById('edit-grupo').value = grupo;
+  document.getElementById('modal-add').classList.add('open');
+}
+
+function salvarCruzamento() {
+  const codigo = parseInt(document.getElementById('edit-codigo').value);
+  const desc = document.getElementById('edit-desc').value.trim().toUpperCase();
+  const grupo = document.getElementById('edit-grupo').value;
+
+  if (!codigo || !desc) { showToast('⚠️ Preencha código e descrição'); return; }
+
+  if (editandoId !== null) {
+    // Editar — pode ter mudado de grupo
+    ['A','B'].forEach(g => {
+      const idx = cruzamentos[g].findIndex(x => x.id === editandoId);
+      if (idx !== -1) {
+        if (g === grupo) {
+          cruzamentos[g][idx] = { ...cruzamentos[g][idx], codigo, desc };
+        } else {
+          const item = cruzamentos[g].splice(idx, 1)[0];
+          item.codigo = codigo; item.desc = desc;
+          cruzamentos[grupo].push(item);
+        }
+      }
+    });
+  } else {
+    cruzamentos[grupo].push({ id: ++idCounter, codigo, desc, ativo: true });
+  }
+
+  salvarDados();
+  renderizarListas();
+  fecharModal('modal-add');
+  showToast('✅ Cruzamento salvo!');
+}
+
+function excluirCruzamento(grupo, id) {
+  cruzamentos[grupo] = cruzamentos[grupo].filter(x => x.id !== id);
+  salvarDados();
+  renderizarListas();
+  showToast('🗑 Cruzamento removido');
+}
+
+function resetarCruzamentos() {
+  if (!confirm('Restaurar todos os cruzamentos padrão? Os cruzamentos personalizados serão perdidos.')) return;
+  cruzamentos = JSON.parse(JSON.stringify(CRUZAMENTOS_PADRAO));
+  salvarDados();
+  renderizarListas();
+  showToast('↺ Cruzamentos restaurados');
+}
+
+function habilitarTodos() {
+  ['A','B'].forEach(g => cruzamentos[g].forEach(c => c.ativo = true));
+  salvarDados();
+  renderizarListas();
+  showToast('☑ Todos habilitados');
+}
+
+// ===================== MODAL =====================
+function fecharModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+init();
+</script>
+</body>
+</html>
