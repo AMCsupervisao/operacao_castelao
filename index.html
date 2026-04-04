@@ -15,472 +15,108 @@
     --bg: #07090f;
     --surface: #0e1420;
     --surface2: #141c2e;
-    --border: #1e2a45;
+    --border: #253050;
     --accent: #f5a623;
     --accent2: #e8322a;
     --green: #27c97a;
     --blue: #3a9bdc;
-    --text: #e8eaf2;
-    --text2: #7a8aaa;
-    --text3: #4a5a7a;
+    --text: #eceef8;
+    --text2: #9aaac8;
     --radius: 12px;
-    --shadow: 0 4px 24px rgba(0,0,0,0.5);
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Barlow', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:var(--bg); color:var(--text); font-family:'Barlow',sans-serif; font-size:16px; min-height:100vh; overflow-x:hidden; }
 
   /* HEADER */
-  .header {
-    background: linear-gradient(135deg, #0a0f1e 0%, #111827 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 16px 20px 14px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .header-icon { font-size: 28px; line-height: 1; }
-  .header-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 20px;
-    letter-spacing: 0.5px;
-    color: var(--accent);
-    text-transform: uppercase;
-    line-height: 1;
-  }
-  .header-sub {
-    font-size: 11px;
-    color: var(--text2);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-  .header-badge {
-    margin-left: auto;
-    background: var(--accent2);
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 20px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
+  .header { background:linear-gradient(135deg,#0a0f1e,#111827); border-bottom:1px solid var(--border); padding:16px 20px 14px; position:sticky; top:0; z-index:100; display:flex; align-items:center; gap:12px; }
+  .header-icon { font-size:30px; line-height:1; }
+  .header-title { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:22px; color:var(--accent); text-transform:uppercase; line-height:1; }
+  .header-sub { font-size:12px; color:var(--text2); letter-spacing:1px; text-transform:uppercase; margin-top:3px; }
+  .header-badge { margin-left:auto; background:var(--accent2); color:#fff; font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px; }
 
-  /* NAV TABS */
-  .nav-tabs {
-    display: flex;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .nav-tabs::-webkit-scrollbar { display: none; }
-  .tab-btn {
-    flex: 1;
-    min-width: 90px;
-    padding: 13px 8px;
-    background: none;
-    border: none;
-    color: var(--text2);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .tab-btn.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-    background: rgba(245,166,35,0.05);
-  }
+  /* TABS */
+  .nav-tabs { display:flex; background:var(--surface); border-bottom:1px solid var(--border); }
+  .tab-btn { flex:1; padding:14px 8px; background:none; border:none; color:var(--text2); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14px; text-transform:uppercase; cursor:pointer; border-bottom:3px solid transparent; transition:all .2s; white-space:nowrap; }
+  .tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); background:rgba(245,166,35,0.06); }
 
   /* PAGES */
-  .page { display: none; padding: 20px 16px 100px; }
-  .page.active { display: block; }
+  .page { display:none; padding:18px 16px 110px; }
+  .page.active { display:block; }
 
   /* CARDS */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 14px;
-  }
-  .card-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    color: var(--text2);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .card-title::before {
-    content: '';
-    width: 3px;
-    height: 14px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:14px; }
+  .card-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14px; color:var(--text2); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+  .card-title::before { content:''; width:3px; height:15px; background:var(--accent); border-radius:2px; flex-shrink:0; }
 
-  /* FORM ELEMENTS */
-  label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text2);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 6px;
-  }
-  input, select, textarea {
-    width: 100%;
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-family: 'Barlow', sans-serif;
-    font-size: 15px;
-    padding: 11px 13px;
-    outline: none;
-    transition: border-color 0.2s;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--accent);
-  }
-  select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a8aaa' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    padding-right: 36px;
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .form-group { margin-bottom: 14px; }
+  /* FORM */
+  label { display:block; font-size:13px; font-weight:600; color:var(--text2); text-transform:uppercase; letter-spacing:.8px; margin-bottom:7px; }
+  input, select, textarea { width:100%; background:var(--surface2); border:1.5px solid var(--border); border-radius:9px; color:var(--text); font-family:'Barlow',sans-serif; font-size:16px; padding:13px 14px; outline:none; transition:border-color .2s; -webkit-appearance:none; appearance:none; }
+  input:focus, select:focus, textarea:focus { border-color:var(--accent); }
+  select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239aaac8' d='M6 8L0 0h12z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:38px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+  .form-group { margin-bottom:14px; }
 
-  /* TOGGLE TIME SECTIONS */
-  .time-section {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px;
-    margin-bottom: 12px;
-  }
-  .time-section-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  .time-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-  .time-dot.green { background: var(--green); }
-  .time-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text);
-  }
-  .time-input-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .time-input-wrap input {
-    max-width: 120px;
-    text-align: center;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
+  /* BOTÃO CALC DESTAQUE */
+  .btn-calc { width:100%; background:linear-gradient(135deg,#152040,#1a2a55); border:2px solid var(--blue); border-radius:11px; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:17px; letter-spacing:.5px; text-transform:uppercase; padding:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:all .2s; box-shadow:0 4px 22px rgba(58,155,220,0.28); margin-bottom:6px; }
+  .btn-calc:active { transform:scale(0.97); }
+  .btn-calc-hint { text-align:center; font-size:13px; color:var(--blue); margin-bottom:14px; }
+
+  /* TIME SECTIONS */
+  .time-section { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .time-section-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .time-dot { width:11px; height:11px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+  .time-dot.green { background:var(--green); }
+  .time-label { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; text-transform:uppercase; color:var(--text); }
+  .time-rule { margin-top:9px; font-size:13px; color:var(--text2); background:rgba(255,255,255,0.04); padding:9px 11px; border-radius:7px; line-height:1.55; }
+  .time-rule strong { color:var(--text); }
 
   /* BUTTONS */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    border: none;
-    border-radius: 9px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    padding: 13px 20px;
-    transition: all 0.18s;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .btn:active { transform: scale(0.96); }
-  .btn-primary {
-    background: var(--accent);
-    color: #0a0a0a;
-    width: 100%;
-    font-size: 16px;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(245,166,35,0.3);
-  }
-  .btn-primary:hover { background: #f7b73c; }
-  .btn-danger {
-    background: rgba(232,50,42,0.12);
-    color: var(--accent2);
-    border: 1px solid rgba(232,50,42,0.3);
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-  .btn-ghost {
-    background: rgba(255,255,255,0.05);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-green {
-    background: var(--green);
-    color: #0a0a0a;
-    width: 100%;
-    font-size: 16px;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(39,201,122,0.25);
-  }
-  .btn-copy {
-    background: var(--blue);
-    color: #fff;
-    width: 100%;
-    font-size: 16px;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(58,155,220,0.3);
-  }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:none; border-radius:10px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; letter-spacing:.5px; text-transform:uppercase; cursor:pointer; padding:14px 20px; transition:all .18s; }
+  .btn:active { transform:scale(0.96); }
+  .btn-primary { background:var(--accent); color:#0a0a0a; width:100%; font-size:18px; padding:16px; border-radius:11px; box-shadow:0 4px 22px rgba(245,166,35,.35); }
+  .btn-ghost { background:rgba(255,255,255,0.05); color:var(--text); border:1px solid var(--border); font-size:14px; }
+  .btn-green { background:var(--green); color:#0a0a0a; width:100%; font-size:17px; padding:15px; border-radius:10px; box-shadow:0 4px 20px rgba(39,201,122,.25); }
+  .btn-copy { background:var(--blue); color:#fff; width:100%; font-size:17px; padding:15px; border-radius:10px; box-shadow:0 4px 20px rgba(58,155,220,.3); }
 
   /* INTERSECTION LIST */
-  .inter-list { display: flex; flex-direction: column; gap: 8px; }
-  .inter-item {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .inter-item.grupo-a { border-left: 3px solid var(--accent); }
-  .inter-item.grupo-b { border-left: 3px solid var(--green); }
-  .inter-code {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 20px;
-    color: var(--accent);
-    min-width: 45px;
-  }
-  .inter-item.grupo-b .inter-code { color: var(--green); }
-  .inter-desc {
-    flex: 1;
-    font-size: 12px;
-    color: var(--text);
-    line-height: 1.4;
-  }
-  .inter-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  .inter-toggle {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.18s;
-  }
-  .inter-toggle.edit {
-    background: rgba(58,155,220,0.15);
-    color: var(--blue);
-  }
-  .inter-toggle.del {
-    background: rgba(232,50,42,0.12);
-    color: var(--accent2);
-  }
-  .inter-item.disabled { opacity: 0.4; }
-  .inter-checkbox {
-    width: 20px; height: 20px;
-    accent-color: var(--accent);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
+  .inter-list { display:flex; flex-direction:column; gap:9px; }
+  .inter-item { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:13px 14px; display:flex; align-items:center; gap:10px; }
+  .inter-item.grupo-a { border-left:3px solid var(--accent); }
+  .inter-item.grupo-b { border-left:3px solid var(--green); }
+  .inter-code { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:22px; color:var(--accent); min-width:48px; }
+  .inter-item.grupo-b .inter-code { color:var(--green); }
+  .inter-desc { flex:1; font-size:13px; color:var(--text); line-height:1.45; }
+  .inter-actions { display:flex; gap:6px; flex-shrink:0; }
+  .inter-toggle { width:32px; height:32px; border-radius:50%; border:none; cursor:pointer; font-size:15px; display:flex; align-items:center; justify-content:center; transition:all .18s; }
+  .inter-toggle.edit { background:rgba(58,155,220,0.15); color:var(--blue); }
+  .inter-toggle.del  { background:rgba(232,50,42,0.12); color:var(--accent2); }
+  .inter-item.disabled { opacity:.38; }
+  .inter-checkbox { width:22px; height:22px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; }
 
   /* MODAL */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.75);
-    z-index: 200;
-    align-items: flex-end;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border-radius: 20px 20px 0 0;
-    border: 1px solid var(--border);
-    border-bottom: none;
-    padding: 24px 20px 36px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    animation: slideUp 0.25s ease;
-  }
-  @keyframes slideUp {
-    from { transform: translateY(100%); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-  .modal-handle {
-    width: 40px; height: 4px;
-    background: var(--border);
-    border-radius: 2px;
-    margin: 0 auto 20px;
-  }
-  .modal-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 22px;
-    color: var(--text);
-    margin-bottom: 18px;
-    text-transform: uppercase;
-  }
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.78); z-index:200; align-items:flex-end; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:var(--surface); border-radius:20px 20px 0 0; border:1px solid var(--border); border-bottom:none; padding:24px 20px 36px; width:100%; max-height:88vh; overflow-y:auto; animation:slideUp .25s ease; }
+  @keyframes slideUp { from{transform:translateY(100%);opacity:0} to{transform:translateY(0);opacity:1} }
+  .modal-handle { width:44px; height:4px; background:var(--border); border-radius:2px; margin:0 auto 22px; }
+  .modal-title { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:24px; color:var(--text); margin-bottom:18px; text-transform:uppercase; }
 
   /* PREVIEW */
-  .preview-box {
-    background: #000;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    font-family: monospace;
-    font-size: 13px;
-    line-height: 1.7;
-    color: #e0e0e0;
-    white-space: pre-wrap;
-    word-break: break-word;
-    max-height: 60vh;
-    overflow-y: auto;
-    margin-bottom: 16px;
-  }
-
-  /* SECTION GROUP LABEL */
-  .group-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 16px 0 8px;
-  }
-  .group-label-text {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text2);
-  }
-  .group-label-line {
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+  .preview-box { background:#010408; border:1px solid var(--border); border-radius:10px; padding:16px; font-family:'Barlow',sans-serif; font-size:14px; line-height:1.8; color:#dde2f0; white-space:pre-wrap; word-break:break-word; max-height:55vh; overflow-y:auto; margin-bottom:16px; }
 
   /* TOAST */
-  .toast {
-    position: fixed;
-    bottom: 90px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--green);
-    color: #0a0a0a;
-    font-weight: 700;
-    padding: 11px 22px;
-    border-radius: 30px;
-    font-size: 14px;
-    opacity: 0;
-    transition: all 0.3s;
-    z-index: 300;
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast { position:fixed; bottom:96px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--green); color:#0a0a0a; font-weight:700; padding:12px 24px; border-radius:30px; font-size:15px; opacity:0; transition:all .3s; z-index:300; pointer-events:none; white-space:nowrap; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
-  /* FLOATING ACTION */
-  .fab-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0; right: 0;
-    background: linear-gradient(to top, var(--bg) 70%, transparent);
-    padding: 12px 16px 20px;
-    z-index: 50;
-  }
+  /* FAB */
+  .fab-bar { position:fixed; bottom:0; left:0; right:0; background:linear-gradient(to top,var(--bg) 65%,transparent); padding:12px 16px 22px; z-index:50; }
 
-  /* INFO CHIP */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .chip-orange { background: rgba(245,166,35,0.15); color: var(--accent); }
-  .chip-green { background: rgba(39,201,122,0.15); color: var(--green); }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 16px 0;
-  }
-
-  /* SCROLL hint */
-  .install-hint {
-    background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(58,155,220,0.05));
-    border: 1px solid rgba(245,166,35,0.2);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-    font-size: 13px;
-    color: var(--text2);
-    line-height: 1.6;
-  }
-  .install-hint strong { color: var(--accent); }
+  /* AJUDA */
+  .install-hint { background:linear-gradient(135deg,rgba(245,166,35,.08),rgba(58,155,220,.05)); border:1px solid rgba(245,166,35,.22); border-radius:12px; padding:16px; margin-bottom:16px; font-size:14px; color:var(--text2); line-height:1.7; }
+  .install-hint strong { color:var(--accent); }
+  .regra-bloco { background:var(--surface2); border-radius:10px; padding:14px; margin-bottom:12px; font-size:14px; color:var(--text2); line-height:1.8; }
+  .regra-bloco strong { color:var(--text); }
+  .regra-titulo { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px; margin-bottom:8px; }
 </style>
 </head>
 <body>
@@ -495,30 +131,29 @@
 </div>
 
 <div class="nav-tabs">
-  <button class="tab-btn active" onclick="showPage('gerar')">⚡ Gerar</button>
-  <button class="tab-btn" onclick="showPage('cruzamentos')">🔧 Cruzamentos</button>
-  <button class="tab-btn" onclick="showPage('ajuda')">ℹ️ Ajuda</button>
+  <button class="tab-btn active" onclick="showPage('gerar',this)">⚡ Gerar</button>
+  <button class="tab-btn" onclick="showPage('cruzamentos',this)">🔧 Cruzamentos</button>
+  <button class="tab-btn" onclick="showPage('ajuda',this)">ℹ️ Ajuda</button>
 </div>
 
 <!-- PAGE: GERAR -->
 <div class="page active" id="page-gerar">
-  <div class="card">
-    <div class="card-title">Informações do Jogo</div>
 
+  <div class="card">
+    <div class="card-title">Dados do Jogo</div>
     <div class="form-row">
       <div class="form-group">
         <label>Time Mandante</label>
-        <input type="text" id="time1" placeholder="FORTALEZA" style="text-transform:uppercase">
+        <input type="text" id="time1" placeholder="FORTALEZA" oninput="this.value=this.value.toUpperCase()">
       </div>
       <div class="form-group">
         <label>Time Visitante</label>
-        <input type="text" id="time2" placeholder="CEARÁ" style="text-transform:uppercase">
+        <input type="text" id="time2" placeholder="CEARÁ" oninput="this.value=this.value.toUpperCase()">
       </div>
     </div>
-
     <div class="form-row">
       <div class="form-group">
-        <label>Data do Jogo</label>
+        <label>Data</label>
         <input type="date" id="dataJogo">
       </div>
       <div class="form-group">
@@ -526,15 +161,13 @@
         <input type="time" id="horaJogo">
       </div>
     </div>
-
-    <div class="form-group">
-      <label>Turno / Período</label>
+    <div class="form-group" style="margin-bottom:0">
+      <label>Turno</label>
       <select id="turno">
-        <option value="TARDE">Tarde</option>
-        <option value="NOITE">Noite</option>
-        <option value="TARDE/NOITE">Tarde/Noite</option>
         <option value="MANHÃ">Manhã</option>
-        <option value="DIA">Dia</option>
+        <option value="TARDE">Tarde</option>
+        <option value="TARDE/NOITE" selected>Tarde/Noite</option>
+        <option value="NOITE">Noite</option>
       </select>
     </div>
   </div>
@@ -542,10 +175,15 @@
   <div class="card">
     <div class="card-title">Horários dos Semáforos</div>
 
+    <button class="btn-calc" onclick="calcularHorarios()">
+      🧮 CALCULAR HORÁRIOS AUTOMATICAMENTE
+    </button>
+    <div class="btn-calc-hint">▲ Toque aqui após informar a hora do jogo acima</div>
+
     <div class="time-section">
       <div class="time-section-header">
         <div class="time-dot"></div>
-        <div class="time-label">Grupo A — Alberto Craveiro + Raul Barbosa</div>
+        <div class="time-label">🔶 Grupo A — Alberto Craveiro + Raul Barbosa</div>
       </div>
       <div class="form-row" style="margin-bottom:0">
         <div class="form-group" style="margin-bottom:0">
@@ -557,15 +195,13 @@
           <input type="time" id="grupoA_fim">
         </div>
       </div>
-      <div style="margin-top:10px;font-size:12px;color:var(--text2);">
-        💡 Regra: 2–3h antes do jogo · normaliza 1–1,5h após
-      </div>
+      <div class="time-rule">⏱ Padrão: <strong>3h antes</strong> do jogo · normaliza <strong>1h30 após o término</strong></div>
     </div>
 
     <div class="time-section">
       <div class="time-section-header">
         <div class="time-dot green"></div>
-        <div class="time-label">Grupo B — Av. Dep. Paulino Rocha e adjacentes</div>
+        <div class="time-label">🔷 Grupo B — Paulino Rocha + Juscelino</div>
       </div>
       <div class="form-row" style="margin-bottom:0">
         <div class="form-group" style="margin-bottom:0">
@@ -577,31 +213,13 @@
           <input type="time" id="grupoB_fim">
         </div>
       </div>
-      <div style="margin-top:10px;font-size:12px;color:var(--text2);">
-        💡 Regra: intervalo/pós-jogo · 1–1,5h após encerramento
-      </div>
+      <div class="time-rule">⏱ Padrão: <strong>1h após início</strong> do jogo · normaliza <strong>1h30 após o término</strong></div>
     </div>
-
-    <div style="display:flex;gap:10px;margin-top:6px;">
-      <button class="btn btn-ghost" style="flex:1;font-size:13px" onclick="calcularHorarios()">
-        🧮 Calcular Automático
-      </button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">Público Estimado</div>
-    <select id="publico" onchange="atualizarDica()">
-      <option value="normal">Normal (até 30 mil)</option>
-      <option value="grande">Grande (30–50 mil)</option>
-      <option value="forte">Apelo forte (40–60 mil)</option>
-    </select>
-    <div id="dica-publico" style="margin-top:10px;font-size:12px;color:var(--text2);padding:10px;background:var(--surface2);border-radius:8px;line-height:1.5;"></div>
   </div>
 
   <div class="fab-bar">
     <button class="btn btn-primary" onclick="gerarMensagem()">
-      ⚡ Gerar Mensagem
+      ⚡ Gerar Mensagem para WhatsApp
     </button>
   </div>
 </div>
@@ -609,31 +227,25 @@
 <!-- PAGE: CRUZAMENTOS -->
 <div class="page" id="page-cruzamentos">
   <div class="card">
-    <div class="card-title">Cruzamentos — Grupo A</div>
-    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">Alberto Craveiro · Raul Barbosa — Piscante antes do jogo</div>
+    <div class="card-title">🔶 Grupo A — Alberto Craveiro / Raul Barbosa</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:14px;">Piscante 3h antes do jogo</div>
     <div class="inter-list" id="lista-grupoA"></div>
     <div style="margin-top:12px;">
-      <button class="btn btn-ghost" style="width:100%;font-size:13px" onclick="abrirModalAdd('A')">
-        + Adicionar Cruzamento ao Grupo A
-      </button>
+      <button class="btn btn-ghost" style="width:100%" onclick="abrirModalAdd('A')">+ Adicionar ao Grupo A</button>
     </div>
   </div>
-
   <div class="card">
-    <div class="card-title">Cruzamentos — Grupo B</div>
-    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">Paulino Rocha · JK · Silas Munguba — Piscante no intervalo/saída</div>
+    <div class="card-title">🔷 Grupo B — Paulino Rocha / Juscelino / Silas Munguba</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:14px;">Piscante 1h após início do jogo</div>
     <div class="inter-list" id="lista-grupoB"></div>
     <div style="margin-top:12px;">
-      <button class="btn btn-ghost" style="width:100%;font-size:13px" onclick="abrirModalAdd('B')">
-        + Adicionar Cruzamento ao Grupo B
-      </button>
+      <button class="btn btn-ghost" style="width:100%" onclick="abrirModalAdd('B')">+ Adicionar ao Grupo B</button>
     </div>
   </div>
-
   <div class="card">
     <div style="display:flex;gap:10px;">
-      <button class="btn btn-ghost" style="flex:1;font-size:12px" onclick="resetarCruzamentos()">↺ Restaurar Padrão</button>
-      <button class="btn btn-ghost" style="flex:1;font-size:12px" onclick="habilitarTodos()">☑ Habilitar Todos</button>
+      <button class="btn btn-ghost" style="flex:1;font-size:13px" onclick="resetarCruzamentos()">↺ Restaurar Padrão</button>
+      <button class="btn btn-ghost" style="flex:1;font-size:13px" onclick="habilitarTodos()">☑ Habilitar Todos</button>
     </div>
   </div>
 </div>
@@ -642,35 +254,46 @@
 <div class="page" id="page-ajuda">
   <div class="install-hint">
     <strong>📱 Instalar como app no celular:</strong><br>
-    Abra este link no navegador, toque nos três pontinhos <strong>⋮</strong> e selecione <strong>"Adicionar à tela inicial"</strong>. O app funcionará offline!
+    Abra no navegador → toque nos três pontinhos <strong>⋮</strong> → selecione <strong>"Adicionar à tela inicial"</strong>. O app fica salvo como ícone e funciona offline!
   </div>
 
   <div class="card">
-    <div class="card-title">Regras Operacionais</div>
-    <div style="font-size:13px;color:var(--text2);line-height:1.8;">
-      <strong style="color:var(--accent)">Grupo A — Alberto Craveiro + Raul Barbosa:</strong><br>
-      • Piscante 2–3h antes do jogo (abertura dos portões)<br>
-      • Normaliza 1–1,5h após o encerramento<br>
-      • Sempre ativado independente do público<br><br>
-      <strong style="color:var(--green)">Grupo B — Paulino Rocha e adjacentes:</strong><br>
-      • Pode ser ativado no intervalo do jogo<br>
-      • Normaliza 1h após (público normal) ou 1,5h após (público 40–60 mil)<br>
-      • Ativado apenas se houver forte apelo de público
+    <div class="card-title">Regras Operacionais Padrão</div>
+
+    <div class="regra-bloco">
+      <div class="regra-titulo" style="color:var(--accent)">🔶 Grupo A — Alberto Craveiro + Raul Barbosa</div>
+      • Piscante <strong>3 horas antes</strong> do início do jogo<br>
+      • Duração estimada do jogo: <strong>2 horas</strong><br>
+      • Normaliza <strong>1h30 após o término</strong><br>
+      • Ex: jogo às 16h → piscante às <strong>13h</strong> → normaliza às <strong>19h30</strong>
+    </div>
+
+    <div class="regra-bloco">
+      <div class="regra-titulo" style="color:var(--green)">🔷 Grupo B — Paulino Rocha + Juscelino + Silas Munguba</div>
+      • Piscante <strong>1 hora após o início</strong> do jogo<br>
+      • Duração estimada do jogo: <strong>2 horas</strong><br>
+      • Normaliza <strong>1h30 após o término</strong> — <strong>mesmo horário do Grupo A</strong><br>
+      • Ex: jogo às 16h → piscante às <strong>17h</strong> → normaliza às <strong>19h30</strong>
+    </div>
+
+    <div class="regra-bloco">
+      <div class="regra-titulo" style="color:var(--blue)">📐 Como usar o cálculo automático</div>
+      Na aba <strong>Gerar</strong>: informe a hora do jogo → toque no botão azul <strong>"Calcular Horários Automaticamente"</strong>. Os campos são preenchidos automaticamente. Os horários podem ser ajustados manualmente se necessário.
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">Sobre o App</div>
-    <div style="font-size:13px;color:var(--text2);line-height:1.8;">
-      App desenvolvido para a <strong style="color:var(--text)">AMC Fortaleza</strong> — Operação Castelão.<br><br>
-      • Os cruzamentos e configurações são salvos automaticamente<br>
-      • Cruzamentos podem ser ativados/desativados por operação<br>
-      • A mensagem gerada está pronta para envio no WhatsApp
+    <div class="regra-bloco" style="margin-bottom:0">
+      App desenvolvido para a <strong>AMC Fortaleza</strong> — Operação Castelão.<br><br>
+      • Dados salvos no próprio aparelho (funciona offline)<br>
+      • Cruzamentos ativáveis/desativáveis por operação<br>
+      • Mensagem pronta para copiar ou compartilhar no WhatsApp
     </div>
   </div>
 </div>
 
-<!-- MODAL: PREVIEW / ENVIO -->
+<!-- MODAL: PREVIEW -->
 <div class="modal-overlay" id="modal-preview">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -684,7 +307,7 @@
   </div>
 </div>
 
-<!-- MODAL: ADD/EDIT CRUZAMENTO -->
+<!-- MODAL: ADD/EDIT -->
 <div class="modal-overlay" id="modal-add">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -694,8 +317,8 @@
       <input type="number" id="edit-codigo" placeholder="Ex: 466">
     </div>
     <div class="form-group">
-      <label>Descrição (Av. X & Rua Y)</label>
-      <textarea id="edit-desc" rows="3" placeholder="AV. ALBERTO CRAVEIRO & R. PEDRO DANTAS"></textarea>
+      <label>Descrição</label>
+      <textarea id="edit-desc" rows="3" placeholder="Av. Dep. Paulino Rocha x R. Parnamirim" style="font-size:15px;"></textarea>
     </div>
     <div class="form-group">
       <label>Grupo</label>
@@ -714,253 +337,213 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ===================== DADOS PADRÃO =====================
 const CRUZAMENTOS_PADRAO = {
   A: [
-    { id: 1, codigo: 466, desc: "AV. RAUL BARBOSA & R. MAJ. JOSÉ ARAÚJO AGUIAR", ativo: true },
-    { id: 2, codigo: 1211, desc: "AV. ALBERTO CRAVEIRO & PGV IGREJA DE SÃO FRANCISCO DE ASSIS", ativo: true },
-    { id: 3, codigo: 365, desc: "AV. ALBERTO CRAVEIRO & R. PEDRO DANTAS", ativo: true },
-    { id: 4, codigo: 501, desc: "AV. ALBERTO CRAVEIRO & ENTRE R. QUATRO IRMÃOS E R. CONDE JANUÁRIO", ativo: true },
-    { id: 5, codigo: 1069, desc: "AV. ALBERTO CRAVEIRO & R. PAULA FRASSINET", ativo: true },
-    { id: 6, codigo: 1212, desc: "AV. ALBERTO CRAVEIRO & PRÓX. GENERAL ROMEL", ativo: true },
-    { id: 7, codigo: 1068, desc: "AV. ALBERTO CRAVEIRO & R. ADEMAR PAULA", ativo: true },
-    { id: 8, codigo: 960, desc: "AV. ALBERTO CRAVEIRO & PRÓX. R. 30 DE ABRIL", ativo: true },
+    { id:1,  codigo:466,  desc:"Av. Raul Barbosa x R. Maj. José Araújo Aguiar",                      ativo:true },
+    { id:2,  codigo:1211, desc:"Av. Alberto Craveiro x PGV Igreja de São Francisco de Assis",        ativo:true },
+    { id:3,  codigo:365,  desc:"Av. Alberto Craveiro x R. Pedro Dantas",                             ativo:true },
+    { id:4,  codigo:501,  desc:"Av. Alberto Craveiro (entre R. Quatro Irmãos e R. Conde Januário)", ativo:true },
+    { id:5,  codigo:1069, desc:"Av. Alberto Craveiro x R. Paula Frassinetti",                        ativo:true },
+    { id:6,  codigo:1212, desc:"Av. Alberto Craveiro (próx. General Romel)",                         ativo:true },
+    { id:7,  codigo:1068, desc:"Av. Alberto Craveiro x R. Ademar Paula",                             ativo:true },
+    { id:8,  codigo:960,  desc:"Av. Alberto Craveiro (próx. R. 30 de Abril)",                        ativo:true },
   ],
   B: [
-    { id: 9, codigo: 692, desc: "R. PARNAMIRIM & AV. DEP. PAULINO ROCHA", ativo: true },
-    { id: 10, codigo: 803, desc: "R. CRISANTO ARRUDA & AV. DEP. PAULINO ROCHA", ativo: true },
-    { id: 11, codigo: 1022, desc: "AV. DEP. PAULINO ROCHA & R. CEL. ZACARIAS JOSÉ DE FRANÇA", ativo: true },
-    { id: 12, codigo: 831, desc: "AV. DEP. PAULINO ROCHA & PGV SEINF", ativo: true },
-    { id: 13, codigo: 1005, desc: "AV. DEP. PAULINO ROCHA & R. GUILHERME TELEFONE", ativo: true },
-    { id: 14, codigo: 832, desc: "R. JORN. ANTÔNIO PONTES TAVARES & AV. DEP. PAULINO ROCHA", ativo: true },
-    { id: 15, codigo: 1236, desc: "R. BRISA LESTE & AV. DEP. PAULINO ROCHA", ativo: true },
-    { id: 16, codigo: 929, desc: "AV. JUSCELINO KUBITSCHEK & PRÓX. R. BENVINDA", ativo: true },
-    { id: 17, codigo: 1188, desc: "AV. JUSCELINO KUBITSCHEK & R. SÃO TOMAZ DE AQUINO", ativo: true },
-    { id: 18, codigo: 1089, desc: "R. CORUMBÁ & AV. SILAS MUNGUBA", ativo: true },
+    { id:9,  codigo:692,  desc:"Av. Dep. Paulino Rocha x R. Parnamirim",                             ativo:true },
+    { id:10, codigo:803,  desc:"Av. Dep. Paulino Rocha x R. Crisanto Arruda",                        ativo:true },
+    { id:11, codigo:1022, desc:"Av. Dep. Paulino Rocha x R. Cel. Zacarias José de França",           ativo:true },
+    { id:12, codigo:831,  desc:"Av. Dep. Paulino Rocha x PGV SEINF",                                 ativo:true },
+    { id:13, codigo:1005, desc:"Av. Dep. Paulino Rocha x R. Guilherme Telefone",                     ativo:true },
+    { id:14, codigo:832,  desc:"Av. Dep. Paulino Rocha x R. Jorn. Antônio Pontes Tavares",           ativo:true },
+    { id:15, codigo:1236, desc:"Av. Dep. Paulino Rocha x R. Brisa Leste",                            ativo:true },
+    { id:16, codigo:929,  desc:"Av. Juscelino Kubitschek (próx. R. Benvinda)",                       ativo:true },
+    { id:17, codigo:1188, desc:"Av. Juscelino Kubitschek x R. São Tomaz de Aquino",                  ativo:true },
+    { id:18, codigo:1089, desc:"R. Corumbá x Av. Silas Munguba",                                     ativo:true },
   ]
 };
 
-let cruzamentos = { A: [], B: [] };
+let cruzamentos = { A:[], B:[] };
 let editandoId = null;
-let editandoGrupo = null;
-let idCounter = 100;
+let idCounter = 200;
+let _msgGerada = '';
 
-// ===================== INIT =====================
 function init() {
-  // Carregar dados salvos
   try {
-    const saved = localStorage.getItem('castelao_cruzamentos');
-    if (saved) {
-      cruzamentos = JSON.parse(saved);
-    } else {
-      cruzamentos = JSON.parse(JSON.stringify(CRUZAMENTOS_PADRAO));
-    }
-  } catch(e) {
-    cruzamentos = JSON.parse(JSON.stringify(CRUZAMENTOS_PADRAO));
-  }
-
-  // Data padrão = hoje
+    const s = localStorage.getItem('castelao_v2');
+    cruzamentos = s ? JSON.parse(s) : JSON.parse(JSON.stringify(CRUZAMENTOS_PADRAO));
+  } catch(e) { cruzamentos = JSON.parse(JSON.stringify(CRUZAMENTOS_PADRAO)); }
   const hoje = new Date();
-  document.getElementById('dataJogo').value = hoje.toISOString().split('T')[0];
-
-  atualizarDica();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+  const dia = String(hoje.getDate()).padStart(2, '0');
+  document.getElementById('dataJogo').value = `${ano}-${mes}-${dia}`;
   renderizarListas();
 }
 
-// ===================== SALVAR =====================
-function salvarDados() {
-  localStorage.setItem('castelao_cruzamentos', JSON.stringify(cruzamentos));
-}
+function salvarDados() { localStorage.setItem('castelao_v2', JSON.stringify(cruzamentos)); }
 
-// ===================== TABS =====================
-function showPage(name) {
+function showPage(name, el) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
-  event.target.classList.add('active');
+  el.classList.add('active');
   if (name === 'cruzamentos') renderizarListas();
 }
 
-// ===================== CALCULAR HORÁRIOS =====================
+// CÁLCULO AUTOMÁTICO
+// Grupo A: inicio - 3h     | fim: inicio + 2h + 1h30 = inicio + 210min
+// Grupo B: inicio + 1h     | fim: mesmo que Grupo A
 function calcularHorarios() {
-  const horaJogo = document.getElementById('horaJogo').value;
-  if (!horaJogo) { showToast('⏰ Informe o horário do jogo primeiro'); return; }
-
-  const [h, m] = horaJogo.split(':').map(Number);
-  const total = h * 60 + m;
-
-  // Grupo A: 3h antes, 1.5h depois (90min jogo + 30min)
-  const iniA = total - 180;
-  const fimA = total + 120; // ~2h depois
-
-  // Grupo B: intervalo = 45min depois, fim 1h30 depois
-  const iniB = total + 45;
-  const fimB = total + 115;
-
-  document.getElementById('grupoA_inicio').value = minToTime(iniA);
-  document.getElementById('grupoA_fim').value = minToTime(fimA);
-  document.getElementById('grupoB_inicio').value = minToTime(iniB);
-  document.getElementById('grupoB_fim').value = minToTime(fimB);
-
-  showToast('✅ Horários calculados automaticamente!');
+  const v = document.getElementById('horaJogo').value;
+  if (!v) { showToast('⏰ Informe a hora do jogo primeiro'); return; }
+  const [h, m] = v.split(':').map(Number);
+  const ini = h * 60 + m;
+  const norm = ini + 210; // inicio + 2h jogo + 1h30 após
+  document.getElementById('grupoA_inicio').value = minToTime(ini - 180);
+  document.getElementById('grupoA_fim').value    = minToTime(norm);
+  document.getElementById('grupoB_inicio').value = minToTime(ini + 60);
+  document.getElementById('grupoB_fim').value    = minToTime(norm);
+  showToast('✅ Horários calculados!');
 }
 
 function minToTime(min) {
-  const h = Math.floor(((min % 1440) + 1440) % 1440 / 60);
-  const m = ((min % 60) + 60) % 60;
-  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  const t = ((min % 1440) + 1440) % 1440;
+  return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
 }
 
-// ===================== DICA PÚBLICO =====================
-function atualizarDica() {
-  const publico = document.getElementById('publico').value;
-  const dica = document.getElementById('dica-publico');
-  const dicas = {
-    normal: '✅ Padrão — Grupo B normaliza 1h após o jogo.',
-    grande: '⚠️ Público expressivo — considere ativar Grupo B antes do fim do jogo e normalizar 1,5h após.',
-    forte: '🔴 Apelo forte — ative Grupo B desde o intervalo e normalize 1,5h após. Reforce equipes.'
-  };
-  dica.textContent = dicas[publico];
+function formatarData(s) {
+  if (!s) return '';
+  const [y,mo,d] = s.split('-');
+  return `${d}/${mo}/${y}`;
 }
 
-// ===================== FORMATAR DATA =====================
-function formatarData(dateStr) {
-  if (!dateStr) return '';
-  const [y, m, d] = dateStr.split('-');
-  return `${d}/${m}/${y}`;
+// "16:00" → "16h" | "16:30" → "16h30"
+function hFmt(t) {
+  if (!t) return '';
+  const [h, m] = t.split(':');
+  return m === '00' ? `${parseInt(h)}h` : `${parseInt(h)}h${m}`;
 }
 
-// ===================== EMOJI TIMES =====================
-function emojiTime(nome) {
-  const emojis = {
-    'FORTALEZA': '🇨🇵', 'CEARÁ': '⬛', 'FLAMENGO': '🔴', 'PALMEIRAS': '🟢',
-    'CORINTHIANS': '⬛', 'SÃO PAULO': '🔴', 'SANTOS': '⚪', 'BOTAFOGO': '⬛',
-    'GRÊMIO': '🔵', 'INTERNACIONAL': '🔴', 'BAHIA': '🔵', 'SPORT': '🔴',
-    'CUIABÁ': '🇬🇫', 'ATLÉTICO': '⚫', 'CRUZEIRO': '🔵', 'VASCO': '⬛',
-  };
-  const upper = nome.toUpperCase();
-  for (const k of Object.keys(emojis)) {
-    if (upper.includes(k)) return emojis[k];
-  }
+function emojiTime(n) {
+  const map = {'FORTALEZA':'🇨🇵','CEARÁ':'⬛','FLAMENGO':'🔴','PALMEIRAS':'🟢','CORINTHIANS':'⬛',
+    'SÃO PAULO':'🔴','SANTOS':'⚪','BOTAFOGO':'⬛','GRÊMIO':'🔵','INTERNACIONAL':'🔴',
+    'BAHIA':'🔵','SPORT':'🔴','CUIABÁ':'🇬🇫','ATLÉTICO':'⚫','CRUZEIRO':'🔵','VASCO':'⬛',
+    'BRAGANTINO':'🔴','JUVENTUDE':'🟢','CORITIBA':'🟢','ATHLETICO':'🔴','VITÓRIA':'🔴'};
+  const u = n.toUpperCase();
+  for (const k of Object.keys(map)) { if (u.includes(k)) return map[k]; }
   return '⚽';
 }
 
-// ===================== GERAR MENSAGEM =====================
 function gerarMensagem() {
-  const t1 = document.getElementById('time1').value.trim().toUpperCase() || 'TIME A';
-  const t2 = document.getElementById('time2').value.trim().toUpperCase() || 'TIME B';
-  const data = document.getElementById('dataJogo').value;
-  const horaJogo = document.getElementById('horaJogo').value;
+  const t1    = (document.getElementById('time1').value.trim() || 'TIME A').toUpperCase();
+  const t2    = (document.getElementById('time2').value.trim() || 'TIME B').toUpperCase();
+  const data  = document.getElementById('dataJogo').value;
+  const hora  = document.getElementById('horaJogo').value;
   const turno = document.getElementById('turno').value;
-  const iniA = document.getElementById('grupoA_inicio').value;
-  const fimA = document.getElementById('grupoA_fim').value;
-  const iniB = document.getElementById('grupoB_inicio').value;
-  const fimB = document.getElementById('grupoB_fim').value;
+  const iniA  = document.getElementById('grupoA_inicio').value;
+  const fimA  = document.getElementById('grupoA_fim').value;
+  const iniB  = document.getElementById('grupoB_inicio').value;
+  const fimB  = document.getElementById('grupoB_fim').value;
 
-  if (!iniA || !fimA) { showToast('⚠️ Informe os horários do Grupo A'); return; }
+  if (!iniA || !fimA) { showToast('⚠️ Calcule ou preencha os horários do Grupo A'); return; }
 
   const e1 = emojiTime(t1), e2 = emojiTime(t2);
-  const dataFmt = data ? formatarData(data) : '__/__/__';
-  const horaFmt = horaJogo ? horaJogo + 'h' : '';
+  const atA = cruzamentos.A.filter(c => c.ativo);
+  const atB = cruzamentos.B.filter(c => c.ativo);
+  const fimB_final = fimB || fimA;
 
-  const ativos_A = cruzamentos.A.filter(c => c.ativo);
-  const ativos_B = cruzamentos.B.filter(c => c.ativo);
+  let msg = '';
+  msg += `🚦*DESLIGAMENTO DOS SEMÁFOROS – OPERAÇÃO DE ENTRADA/SAÍDA DA ARENA CASTELÃO*🚦\n`;
+  msg += `\n`;
+  msg += `📅 DATA: ${formatarData(data)}\n`;
+  msg += `🕒 TURNO: ${turno}\n`;
+  msg += `⚽ JOGO: ${t1} ${e1} x ${t2} ${e2}\n`;
+  if (hora) msg += `⏰ HORÁRIO: ${hFmt(hora).toUpperCase()}\n`;
+  msg += `\n`;
+  msg += `*Solicitamos que os semáforos das avenidas Alberto Craveiro, Raul Barbosa, Dep. Paulino Rocha, Juscelino Kubitschek e demais vias relacionadas à operação operem em modo piscante, conforme programação abaixo:*\n`;
 
-  let linhaA_desc = '';
-  if (ativos_A.length > 0) {
-    // Detectar ruas principais
-    linhaA_desc = `todos os semáforos da Av Alberto Craveiro entre Av Pedro Dantas e Rua Ademar Paula e o semáforo da Av Raul Barbosa x Rua Maj Araujo Aguiar`;
-  }
-
-  let msg = `DESLIGAMENTO DOS SEMÁFOROS DE PEDESTRE NA OPERAÇÃO DE ENTRADA/SAÍDA DA ARENA CASTELÃO🚥🚦🚦🚦🚥:\n`;
-  msg += `  #${t1}${e1}  X ${t2} ${e2}#\n`;
-  msg += `       ${dataFmt}${horaFmt ? ' · ' + horaFmt : ''} ${turno}\n`;
-
-  if (linhaA_desc && ativos_A.length > 0) {
-    msg += `\nSolicito que ${linhaA_desc}, deverão ficar piscante a partir das ${iniA.replace(':','h')}`;
-    if (fimA) msg += ` e normalizar as ${fimA.replace(':','h')}`;
+  if (atA.length > 0) {
     msg += `\n`;
+    msg += `🔶 *GRUPO A – Piscante a partir das ${hFmt(iniA)}* (normalizar às ${hFmt(fimA)}):\n`;
+    for (const c of atA) msg += `• ${c.codigo} – ${c.desc}\n`;
   }
 
-  if (ativos_A.length > 0) {
-    msg += `\nSEMAFOROS QUE DEVERÃO FICAR PISCANTE A PARTIR DAS ${iniA.replace(':',':')} H:\n`;
-    for (const c of ativos_A) {
-      msg += `${c.codigo}\t${c.desc}\n\t\n`;
-    }
-    msg += `.🚧🚧🚧🚧🚧🚧🚧\n 🚧🚧🚧🚧🚧🚧🚧\n`;
+  msg += `\n`;
+  msg += `🚥🚥🚥🚥🚥🚥🚥🚥🚥🚥🚥🚥\n`;
+
+  if (atB.length > 0 && iniB) {
+    msg += `\n`;
+    msg += `🔷 *GRUPO B – Piscante a partir das ${hFmt(iniB)}* (normalizar às ${hFmt(fimB_final)}):\n`;
+    for (const c of atB) msg += `• ${c.codigo} – ${c.desc}\n`;
   }
 
-  if (ativos_B.length > 0 && iniB) {
-    msg += `\nSEMÁFOROS QUE DEVERÃO FICAR PISCANTE A PARTIR DA${iniB.startsWith('1') ? 'S' : ''} ${iniB.replace(':',':')} H\n`;
-    for (const c of ativos_B) {
-      msg += `${c.codigo}\t${c.desc}\n\t\n`;
-    }
-    if (fimB) msg += `\nNormalização: ${fimB.replace(':','h')}\n`;
-  }
+  msg += `\n`;
+  msg += `🚔*GEOFI/NUOPE/CEOPE*🚔`;
 
-  msg += `\n                AGRADEÇO.\n🚔🚔🚔🚦🚦🚦🚦`;
-
+  _msgGerada = msg;
   document.getElementById('preview-text').textContent = msg;
   document.getElementById('modal-preview').classList.add('open');
 }
 
-// ===================== COPIAR =====================
 function copiarMensagem() {
-  const txt = document.getElementById('preview-text').textContent;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado!'));
+  const txt = _msgGerada;
+  if (!txt) { showToast('⚠️ Nenhuma mensagem gerada'); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado!')).catch(() => {
+      copiarFallback(txt);
+    });
   } else {
-    const ta = document.createElement('textarea');
-    ta.value = txt;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast('📋 Copiado!');
+    copiarFallback(txt);
   }
 }
 
-// ===================== COMPARTILHAR =====================
+function copiarFallback(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); showToast('📋 Copiado!'); }
+  catch(e) { showToast('⚠️ Não foi possível copiar'); }
+  document.body.removeChild(ta);
+}
+
 function compartilharMensagem() {
-  const txt = document.getElementById('preview-text').textContent;
-  if (navigator.share) {
-    navigator.share({ text: txt }).catch(() => {});
-  } else {
-    const encoded = encodeURIComponent(txt);
-    window.open('https://wa.me/?text=' + encoded, '_blank');
-  }
+  const txt = _msgGerada;
+  if (!txt) { showToast('⚠️ Nenhuma mensagem gerada'); return; }
+  if (navigator.share) { navigator.share({ text: txt }).catch(()=>{}); }
+  else { window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); }
 }
 
-// ===================== RENDERIZAR LISTAS =====================
 function renderizarListas() {
-  ['A', 'B'].forEach(g => {
+  ['A','B'].forEach(g => {
     const lista = document.getElementById('lista-grupo' + g);
     lista.innerHTML = '';
     cruzamentos[g].forEach(c => {
       const div = document.createElement('div');
       div.className = `inter-item grupo-${g.toLowerCase()}${c.ativo ? '' : ' disabled'}`;
       div.innerHTML = `
-        <input type="checkbox" class="inter-checkbox" ${c.ativo ? 'checked' : ''} onchange="toggleAtivo('${g}',${c.id})">
+        <input type="checkbox" class="inter-checkbox" ${c.ativo?'checked':''} onchange="toggleAtivo('${g}',${c.id})">
         <div class="inter-code">${c.codigo}</div>
         <div class="inter-desc">${c.desc}</div>
         <div class="inter-actions">
           <button class="inter-toggle edit" onclick="abrirModalEdit('${g}',${c.id})">✏️</button>
-          <button class="inter-toggle del" onclick="excluirCruzamento('${g}',${c.id})">🗑</button>
+          <button class="inter-toggle del"  onclick="excluirCruzamento('${g}',${c.id})">🗑</button>
         </div>`;
       lista.appendChild(div);
     });
   });
 }
 
-function toggleAtivo(grupo, id) {
-  const c = cruzamentos[grupo].find(x => x.id === id);
+function toggleAtivo(g, id) {
+  const c = cruzamentos[g].find(x => x.id === id);
   if (c) { c.ativo = !c.ativo; salvarDados(); renderizarListas(); }
 }
 
-// ===================== MODAL ADD/EDIT =====================
 function abrirModalAdd(grupo) {
   editandoId = null;
-  editandoGrupo = grupo;
   document.getElementById('modal-add-title').textContent = 'Novo Cruzamento — Grupo ' + grupo;
   document.getElementById('edit-codigo').value = '';
   document.getElementById('edit-desc').value = '';
@@ -972,7 +555,6 @@ function abrirModalEdit(grupo, id) {
   const c = cruzamentos[grupo].find(x => x.id === id);
   if (!c) return;
   editandoId = id;
-  editandoGrupo = grupo;
   document.getElementById('modal-add-title').textContent = 'Editar Cruzamento';
   document.getElementById('edit-codigo').value = c.codigo;
   document.getElementById('edit-desc').value = c.desc;
@@ -982,71 +564,49 @@ function abrirModalEdit(grupo, id) {
 
 function salvarCruzamento() {
   const codigo = parseInt(document.getElementById('edit-codigo').value);
-  const desc = document.getElementById('edit-desc').value.trim().toUpperCase();
-  const grupo = document.getElementById('edit-grupo').value;
-
+  const desc   = document.getElementById('edit-desc').value.trim();
+  const grupo  = document.getElementById('edit-grupo').value;
   if (!codigo || !desc) { showToast('⚠️ Preencha código e descrição'); return; }
-
   if (editandoId !== null) {
-    // Editar — pode ter mudado de grupo
     ['A','B'].forEach(g => {
       const idx = cruzamentos[g].findIndex(x => x.id === editandoId);
       if (idx !== -1) {
-        if (g === grupo) {
-          cruzamentos[g][idx] = { ...cruzamentos[g][idx], codigo, desc };
-        } else {
-          const item = cruzamentos[g].splice(idx, 1)[0];
-          item.codigo = codigo; item.desc = desc;
-          cruzamentos[grupo].push(item);
-        }
+        if (g === grupo) { cruzamentos[g][idx] = { ...cruzamentos[g][idx], codigo, desc }; }
+        else { const item = cruzamentos[g].splice(idx,1)[0]; item.codigo=codigo; item.desc=desc; cruzamentos[grupo].push(item); }
       }
     });
   } else {
-    cruzamentos[grupo].push({ id: ++idCounter, codigo, desc, ativo: true });
+    cruzamentos[grupo].push({ id:++idCounter, codigo, desc, ativo:true });
   }
-
-  salvarDados();
-  renderizarListas();
-  fecharModal('modal-add');
-  showToast('✅ Cruzamento salvo!');
+  salvarDados(); renderizarListas(); fecharModal('modal-add'); showToast('✅ Cruzamento salvo!');
 }
 
-function excluirCruzamento(grupo, id) {
-  cruzamentos[grupo] = cruzamentos[grupo].filter(x => x.id !== id);
-  salvarDados();
-  renderizarListas();
-  showToast('🗑 Cruzamento removido');
+function excluirCruzamento(g, id) {
+  if (!confirm('Excluir este cruzamento?')) return;
+  cruzamentos[g] = cruzamentos[g].filter(x => x.id !== id);
+  salvarDados(); renderizarListas(); showToast('🗑 Removido');
 }
 
 function resetarCruzamentos() {
-  if (!confirm('Restaurar todos os cruzamentos padrão? Os cruzamentos personalizados serão perdidos.')) return;
+  if (!confirm('Restaurar cruzamentos padrão? Os personalizados serão perdidos.')) return;
   cruzamentos = JSON.parse(JSON.stringify(CRUZAMENTOS_PADRAO));
-  salvarDados();
-  renderizarListas();
-  showToast('↺ Cruzamentos restaurados');
+  salvarDados(); renderizarListas(); showToast('↺ Restaurado');
 }
 
 function habilitarTodos() {
   ['A','B'].forEach(g => cruzamentos[g].forEach(c => c.ativo = true));
-  salvarDados();
-  renderizarListas();
-  showToast('☑ Todos habilitados');
+  salvarDados(); renderizarListas(); showToast('☑ Todos habilitados');
 }
 
-// ===================== MODAL =====================
-function fecharModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
+function fecharModal(id) { document.getElementById(id).classList.remove('open'); }
 document.querySelectorAll('.modal-overlay').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
 });
 
-// ===================== TOAST =====================
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
 }
 
 init();
